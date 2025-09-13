@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_account_bank_statement_form_inherit_lines" model="ir.ui.view">
+        <field name="name">account.bank.statement.form.inherit.lines</field>
+        <field name="model">account.bank.statement</field>
+        <field name="inherit_id" ref="account_accountant.view_bank_statement_form_bank_rec_widget"/>
+        <field name="arch" type="xml">
+
+            <!-- Insertamos una pestaña nueva dentro del notebook -->
+            <sheet position="inside">
+                <notebook>
+                    <page string="Movimientos">
+                        <field name="line_ids">
+                            <list editable="bottom">
+                                <field name="date"/>
+                                <field name="payment_ref"/>
+                                <field name="partner_id"/>
+                                <field name="amount"/>
+                                <field name="ref"/>
+                                <field name="is_reconciled"/>
+                            </list>
+                            <form>
+                                <sheet>
+                                    <group>
+                                        <field name="date"/>
+                                        <field name="payment_ref"/>
+                                        <field name="partner_id"/>
+                                        <field name="amount"/>
+                                    </group>
+                                </sheet>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+
+        </field>
+    </record>
+</odoo>
